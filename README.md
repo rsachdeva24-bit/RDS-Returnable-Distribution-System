@@ -155,7 +155,7 @@ npm run build
 ## Contributors
 
 - Divyansh Tripathi
-- Raghav Sachdeva
+- Raghav Sachdeva 
 
 ## Project Context
 
