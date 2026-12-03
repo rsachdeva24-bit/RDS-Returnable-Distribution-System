@@ -1,0 +1,6 @@
+package com.returnableassets.desktop;
+import com.fasterxml.jackson.databind.*; import java.net.*; import java.net.http.*; import java.time.*; import java.util.concurrent.*;
+/** Small asynchronous REST client; callers always marshal results to the FX thread. */
+public class ApiClient { final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build(); final ObjectMapper json=new ObjectMapper(); final String base=System.getProperty("api.url","http://localhost:8080/api"); String token;
+ public CompletableFuture<JsonNode> request(String method,String path,Object body){try{HttpRequest.Builder b=HttpRequest.newBuilder(URI.create(base+path)).timeout(Duration.ofSeconds(12)).header("Content-Type","application/json");if(token!=null)b.header("Authorization","Bearer "+token);String payload=body==null?null:json.writeValueAsString(body);HttpRequest r=b.method(method,payload==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofString(payload)).build();return client.sendAsync(r,HttpResponse.BodyHandlers.ofString()).thenApply(x->{try{JsonNode node=json.readTree(x.body());if(x.statusCode()>=400)throw new RuntimeException(node.path("error").asText("Request failed"));return node;}catch(Exception e){throw new RuntimeException(e);}});}catch(Exception e){return CompletableFuture.failedFuture(e);}}
+}

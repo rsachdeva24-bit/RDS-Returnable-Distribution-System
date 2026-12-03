@@ -1,0 +1,2 @@
+package com.returnableassets.domain; import jakarta.persistence.*; import java.time.*; import static com.returnableassets.domain.Enums.*;
+@Entity @Table(uniqueConstraints=@UniqueConstraint(columnNames={"dispatch_id","notificationType"})) public class Notification { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @ManyToOne(optional=false) public Dispatch dispatch; @Enumerated(EnumType.STRING) public Notice notificationType; @Column(length=1000) public String message; public Instant createdAt=Instant.now(),readAt; }

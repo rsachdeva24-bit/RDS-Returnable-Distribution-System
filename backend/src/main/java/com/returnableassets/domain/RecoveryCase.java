@@ -1,0 +1,2 @@
+package com.returnableassets.domain; import jakarta.persistence.*; import java.time.*; import static com.returnableassets.domain.Enums.*;
+@Entity public class RecoveryCase { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @OneToOne(optional=false) public Dispatch dispatch; public int escalationLevel; @Enumerated(EnumType.STRING) public CaseStatus caseStatus=CaseStatus.OPEN; public Instant createdAt=Instant.now(),updatedAt=Instant.now(),resolvedAt; }

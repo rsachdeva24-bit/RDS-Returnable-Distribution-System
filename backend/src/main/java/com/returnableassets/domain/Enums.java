@@ -1,0 +1,2 @@
+package com.returnableassets.domain;
+public final class Enums { private Enums(){} public enum Role {ADMIN,EMPLOYEE} public enum PartnerType {CUSTOMER,SUPPLIER,DISTRIBUTOR,OTHER} public enum Movement {INITIAL_STOCK,STOCK_ADDITION,STOCK_REMOVAL,DISPATCH,USABLE_RETURN,DAMAGED_RETURN,WRITE_OFF} public enum Notice {DUE_SOON,OVERDUE,ESCALATION,MANUAL_REVIEW,RESOLVED} public enum CaseStatus {OPEN,RESOLVED} }

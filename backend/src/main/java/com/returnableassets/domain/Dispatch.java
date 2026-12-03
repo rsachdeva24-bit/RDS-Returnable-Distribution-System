@@ -1,0 +1,3 @@
+package com.returnableassets.domain;
+import jakarta.persistence.*; import java.time.*;
+@Entity @Table(indexes=@Index(columnList="expectedReturnDate")) public class Dispatch { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @Column(unique=true,nullable=false) public String dispatchReference; @ManyToOne(optional=false) public AssetType assetType; @ManyToOne(optional=false) public Partner partner; public int quantity; public LocalDate dispatchDate,expectedReturnDate; @ManyToOne(optional=false) public User createdBy; @Column(length=2000) public String notes; public Instant createdAt=Instant.now(); }

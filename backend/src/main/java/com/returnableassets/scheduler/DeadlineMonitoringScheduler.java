@@ -1,0 +1,2 @@
+package com.returnableassets.scheduler; import com.returnableassets.repository.ApplicationService; import org.springframework.scheduling.annotation.*; import org.springframework.stereotype.*;
+@Component public class DeadlineMonitoringScheduler { private final ApplicationService service; public DeadlineMonitoringScheduler(ApplicationService s){service=s;} @Scheduled(cron="0 5 0 * * *") public void check(){service.monitor();} }

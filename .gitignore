@@ -1,0 +1,29 @@
+target/
+.idea/
+*.iml
+.env
+
+# macOS
+.DS_Store
+
+# Java and Maven
+target/
+*.class
+
+# Web dependencies and generated builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment and sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local archives and logs
+RDS.zip
+*.log
+
+README.local-backup.md

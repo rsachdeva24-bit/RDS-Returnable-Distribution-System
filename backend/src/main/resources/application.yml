@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/returnable_assets}
+    username: ${DB_USER:returnable}
+    password: ${DB_PASSWORD:returnable}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+    properties.hibernate.jdbc.time_zone: ${BUSINESS_TIMEZONE:Asia/Kolkata}
+server:
+  port: ${SERVER_PORT:8080}
+app:
+  timezone: ${BUSINESS_TIMEZONE:Asia/Kolkata}
