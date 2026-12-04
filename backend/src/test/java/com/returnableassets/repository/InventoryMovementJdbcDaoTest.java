@@ -111,15 +111,21 @@ class InventoryMovementJdbcDaoTest {
 
         var dispatch = service.dispatch(new ApplicationService.DispatchInput(asset.id, partners.findAll().getFirst().id,
                 4, LocalDate.now().minusDays(3), LocalDate.now().minusDays(1), "binding test"), admin);
+        var otherDispatch = service.dispatch(new ApplicationService.DispatchInput(asset.id, partners.findAll().getFirst().id,
+                3, LocalDate.now().minusDays(3), LocalDate.now().minusDays(1), "binding test"), admin);
         service.monitor();
         Long notificationId = notifications.findAll().stream()
                 .filter(notification -> notification.dispatch.id.equals(dispatch.id()) && notification.notificationType == Notice.OVERDUE)
+                .findFirst().orElseThrow().id;
+        Long otherNotificationId = notifications.findAll().stream()
+                .filter(notification -> notification.dispatch.id.equals(otherDispatch.id()) && notification.notificationType == Notice.OVERDUE)
                 .findFirst().orElseThrow().id;
 
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/notifications/{id}/read", notificationId)
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk());
         assertTrue(notifications.findById(notificationId).orElseThrow().readAt != null);
+        assertTrue(notifications.findById(otherNotificationId).orElseThrow().readAt == null);
 
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/assets/{id}/movements", asset.id)
                         .header("Authorization", "Bearer " + token))

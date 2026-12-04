@@ -1,0 +1,16 @@
+spring:
+  config:
+    activate:
+      on-profile: cylinder-demo
+  datasource:
+    url: ${CYLINDER_DEMO_DB_URL}
+    username: ${CYLINDER_DEMO_DB_USER:${DB_USER:returnable}}
+    password: ${CYLINDER_DEMO_DB_PASSWORD:${DB_PASSWORD:returnable}}
+app:
+  demo-data:
+    generate: ${CYLINDER_DEMO_INITIALIZE:false}
+  cylinder-demo:
+    database-name: ${CYLINDER_DEMO_DATABASE_NAME:rds_cylinder_demo}
+    allow-any-database: false
+    team-accounts:
+      initialize: ${CYLINDER_DEMO_TEAM_ACCOUNTS_INITIALIZE:${CYLINDER_DEMO_INITIALIZE:false}}
